@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.tutorialsninja'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium WebDriver
+    implementation 'org.seleniumhq.selenium:selenium-java:4.16.1'
+
+    // Cucumber dependencies
+    testImplementation 'io.cucumber:cucumber-java:7.15.0'
+    testImplementation 'io.cucumber:cucumber-junit:7.15.0'
+    testImplementation 'io.cucumber:cucumber-junit-platform-engine:7.15.0'
+
+    // JUnit 5 for test execution
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
+    testImplementation 'org.junit.platform:junit-platform-suite:1.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // WebDriverManager for automatic driver management
+    implementation 'io.github.bonigarcia:webdrivermanager:5.6.3'
+
+    // Logging
+    implementation 'org.slf4j:slf4j-api:2.0.9'
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
+}
+
+test {
+    useJUnitPlatform()
+
+    systemProperty 'cucumber.publish.quiet', 'true'
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+        showStandardStreams = false
+    }
+}
+
+tasks.register('cucumberTest', Test) {
+    useJUnitPlatform()
+    include '**/TestRunner.class'
+
+    systemProperty 'cucumber.publish.quiet', 'true'
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+        showStandardStreams = true
+    }
+}
